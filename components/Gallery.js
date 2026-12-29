@@ -1,42 +1,29 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const Gallery = () => {
+  const [isJohn, setIsJohn] = useState(false)
+  const [isDark, setIsDark] = useState(false)
 
-    // const [images, setimages] = useState(null)
-
-    const [username, setUsername] = useState(false)
-    const [password, setPassword] = useState(false)
-
-    useEffect(() => {
-     console.log('created')
-
-     return ()=>{
-        console.log('khatam tata bye bye')
-     }
-    },[password])
-    // once try not to put password in array
-
-    // if(username){
-    //     setUsername('john')
-    // }else{
-    //     setUsername('harry')
-    // }
-    
+  // Runs when the component appears and each time isDark changes.
+  // The returned function runs before the next effect and when the component is hidden.
+  // Open the browser console to watch the order.
+  useEffect(() => {
+    console.log('effect: created')
+    return () => console.log('effect: cleaned up')
+  }, [isDark])
 
   return (
+    <div className='list-group'>
+      <h2>User: {isJohn ? 'John' : 'Anney'}</h2>
+      <button className='btn btn-outline-dark mb-3' onClick={() => setIsJohn(!isJohn)}>
+        Change user (effect does not run)
+      </button>
 
-    <ul className='list-group'>
-
-            <h2>Username {username?"john":"anney"}</h2>
-            <button onClick={() => setUsername(!username)}>
-                Change Username
-            </button>
-            <h2>Password {password?"123456":"654321"}</h2>
-            <button onClick={() => setPassword(!password)}>
-                Change Password
-            </button>
-
-    </ul>
+      <h2>Theme: {isDark ? 'Dark' : 'Light'}</h2>
+      <button className='btn btn-outline-dark' onClick={() => setIsDark(!isDark)}>
+        Change theme (effect runs again)
+      </button>
+    </div>
   )
 }
 
